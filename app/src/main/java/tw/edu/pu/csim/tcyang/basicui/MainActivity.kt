@@ -11,7 +11,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-
 import tw.edu.pu.csim.tcyang.basicui.ui.theme.BasicUITheme
 import androidx.compose.foundation.background // for .background()
 import androidx.compose.foundation.layout.Arrangement
@@ -20,10 +19,8 @@ import androidx.compose.ui.Alignment // for Alignment.CenterHorizontally
 import androidx.compose.ui.graphics.Color // for Color(...)
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
-
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
-
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.Font
 import androidx.compose.foundation.layout.Row
@@ -33,22 +30,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Button
-import androidx.compose.foundation.lazy.LazyColumn
-
 import android.app.Activity
 import android.media.MediaPlayer
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
-
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-
 import androidx.compose.material3.ButtonDefaults.buttonColors
 
 class MainActivity : ComponentActivity() {
