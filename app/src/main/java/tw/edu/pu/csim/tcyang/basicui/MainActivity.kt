@@ -35,6 +35,21 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Button
 import androidx.compose.foundation.lazy.LazyColumn
 
+import android.app.Activity
+import android.media.MediaPlayer
+import androidx.compose.foundation.shape.CutCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
+
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+
+import androidx.compose.material3.ButtonDefaults.buttonColors
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -133,61 +148,62 @@ fun Main(name: String, modifier: Modifier = Modifier) {
             }
         }
 
+        val context = LocalContext.current
+
+        // 宣告 MediaPlayer 狀態（記得要在 Composable 內）
+        var mper: MediaPlayer? by remember { mutableStateOf(null) }
+
         //按鈕
-        Spacer(modifier = Modifier.size(10.dp))
-        Row {
-            Button(onClick = {
-            }) {
-                Text(text = "歡迎修課")
-            }
-
-            Spacer(modifier = Modifier.size(10.dp))
-
-            Button(onClick = {
-            }) {
-                Text(text = "展翅飛翔")
-            }
-
-            Spacer(modifier = Modifier.size(10.dp))
-
-            Button(onClick = {
-            }) {
-                Text(text = "結束App")
-            }
+        Button(
+            onClick = {
+                mper?.release()  //釋放資源
+                mper = null // 清除舊引用
+                mper = MediaPlayer.create(context, R.raw.tcyang) //設定音樂
+                mper?.start()  } , //開始播放
+            modifier = Modifier
+                .fillMaxWidth(0.5f)
+                .fillMaxHeight(0.4f),
+            colors = buttonColors(Color.Green)
+        ) {
+            Text(text = "歡迎修課", color = Color.Blue)
+            Image(
+                painterResource(id = R.drawable.aminal514),
+                contentDescription ="aminal514 icon")
         }
 
-        // 假設 robots 列表已宣告
-        val robots = listOf(
-            R.drawable.aminal514, R.drawable.robot1,
-            R.drawable.robot2, R.drawable.robot3,
-            R.drawable.robot4,
-        )
-        val listSize = robots.size // 列表長度為 5
+        Text(" ")
 
-        // 修正 LazyColum -> LazyColumn
-        LazyColumn {
-            items(20) { index ->
-                val itemIndex = index % listSize
+        Button(
+            onClick = {
+                mper?.release()  //釋放資源
+                mper = null // 清除舊引用
+                mper = MediaPlayer.create(context, R.raw.fly) //設定音樂
+                mper?.start()  },  //開始播放
+            modifier = Modifier
+                .fillMaxWidth(0.5f)
+                .fillMaxHeight(0.4f),
+            colors = buttonColors(Color.Blue)
+        ) {
+            Text(text = "展翅飛翔", color = Color.White)
+            Image(
+                painterResource(id = R.drawable.fly),
+                contentDescription ="fly icon")
+        }
 
-                // ★ 關鍵：使用 Column 確保 Text 和 Image 垂直堆疊 ★
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                ) {
-                    // 1. 顯示索引（Text）
-                    Text(text = "$index")
+        Text(" ")
 
-                    // 2. 顯示圖片（Image）
-                    Image(
-                        painter = painterResource(id = robots[itemIndex]),
-                        contentDescription = "機器人圖片",
-                        modifier = Modifier.size(60.dp)
-                    )
-                }
-
-                // 3. 項目之間的間隔
-                Spacer(modifier = Modifier.size(10.dp))
-            }
+        Button(
+            onClick = {
+                // 安全轉型為 Activity
+                val activity = context as? Activity
+                activity?.finish()
+            },
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00BFFF)),
+            shape = CutCornerShape(10),
+            border = BorderStroke(1.dp, Color.Blue),
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 10.dp)
+        ) {
+            Text("關閉 Activity")
         }
     }
 }
