@@ -42,6 +42,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ButtonDefaults.buttonColors
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -156,7 +158,7 @@ fun Main(name: String, modifier: Modifier = Modifier) {
                     mper?.start()  } , //開始播放
                 modifier = Modifier
                     .fillMaxWidth(0.33f)
-                    .fillMaxHeight(0.8f),
+                    .fillMaxHeight(0.5f),
                 colors = buttonColors(Color.Green)
             ) {
                 Text(text = "歡迎", color = Color.Blue)
@@ -209,5 +211,28 @@ fun Main(name: String, modifier: Modifier = Modifier) {
                 }
             }
         }
+
+        //作業
+        var currentImage by remember { mutableStateOf(R.drawable.aminal514) }
+
+        Button(onClick = {
+            // 依照當前顯示的圖片來切換
+            currentImage = if (currentImage == R.drawable.aminal514) {
+                R.drawable.android
+            } else {
+                R.drawable.aminal514
+            }
+        }) {
+            Text("切換圖片")
+        }
+
+        // 顯示圖片
+        Image(
+            painter = painterResource(id = currentImage),
+            contentDescription = "切換圖片",
+            modifier = Modifier
+                .width(1000.dp)
+                .height(1200.dp)
+        )
     }
 }
