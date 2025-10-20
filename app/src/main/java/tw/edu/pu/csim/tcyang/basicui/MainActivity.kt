@@ -148,62 +148,74 @@ fun Main(name: String, modifier: Modifier = Modifier) {
             }
         }
 
-        val context = LocalContext.current
+        Row {
 
-        // 宣告 MediaPlayer 狀態（記得要在 Composable 內）
-        var mper: MediaPlayer? by remember { mutableStateOf(null) }
+            val context = LocalContext.current
 
-        //按鈕
-        Button(
-            onClick = {
-                mper?.release()  //釋放資源
-                mper = null // 清除舊引用
-                mper = MediaPlayer.create(context, R.raw.tcyang) //設定音樂
-                mper?.start()  } , //開始播放
-            modifier = Modifier
-                .fillMaxWidth(0.5f)
-                .fillMaxHeight(0.4f),
-            colors = buttonColors(Color.Green)
-        ) {
-            Text(text = "歡迎修課", color = Color.Blue)
-            Image(
-                painterResource(id = R.drawable.aminal514),
-                contentDescription ="aminal514 icon")
-        }
+            // 宣告 MediaPlayer 狀態（記得要在 Composable 內）
+            var mper: MediaPlayer? by remember { mutableStateOf(null) }
 
-        Text(" ")
+            //按鈕
+            Button(
+                onClick = {
+                    mper?.release()  //釋放資源
+                    mper = null // 清除舊引用
+                    mper = MediaPlayer.create(context, R.raw.tcyang) //設定音樂
+                    mper?.start()  } , //開始播放
+                modifier = Modifier
+                    .fillMaxWidth(0.33f)
+                    .fillMaxHeight(0.8f),
+                colors = buttonColors(Color.Green)
+            ) {
+                Text(text = "歡迎", color = Color.Blue)
+                Text(text = "修課", color = Color.Red)
+                Image(
+                    painterResource(id = R.drawable.aminal514),
+                    contentDescription ="aminal514 icon")
+            }
 
-        Button(
-            onClick = {
-                mper?.release()  //釋放資源
-                mper = null // 清除舊引用
-                mper = MediaPlayer.create(context, R.raw.fly) //設定音樂
-                mper?.start()  },  //開始播放
-            modifier = Modifier
-                .fillMaxWidth(0.5f)
-                .fillMaxHeight(0.4f),
-            colors = buttonColors(Color.Blue)
-        ) {
-            Text(text = "展翅飛翔", color = Color.White)
-            Image(
-                painterResource(id = R.drawable.fly),
-                contentDescription ="fly icon")
-        }
+            Text(" ")
 
-        Text(" ")
+            Button(
+                onClick = {
+                    mper?.release()  //釋放資源
+                    mper = null // 清除舊引用
+                    mper = MediaPlayer.create(context, R.raw.fly) //設定音樂
+                    mper?.start()  },  //開始播放
+                modifier = Modifier
+                    .fillMaxWidth(0.5f)
+                    .fillMaxHeight(0.4f),
+                colors = buttonColors(Color.Blue)
+            ) {
+                Text(text = "展翅飛翔", color = Color.White)
+                Image(
+                    painterResource(id = R.drawable.fly),
+                    contentDescription ="fly icon")
+            }
 
-        Button(
-            onClick = {
-                // 安全轉型為 Activity
-                val activity = context as? Activity
-                activity?.finish()
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00BFFF)),
-            shape = CutCornerShape(10),
-            border = BorderStroke(1.dp, Color.Blue),
-            elevation = ButtonDefaults.buttonElevation(defaultElevation = 10.dp)
-        ) {
-            Text("關閉 Activity")
+            Text(" ")
+
+            Button(
+                onClick = {
+                    // 安全轉型為 Activity
+                    val activity = context as? Activity
+                    activity?.finish()
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00BFFF)),
+                shape = CutCornerShape(10),
+                border = BorderStroke(1.dp, Color.Blue),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 10.dp)
+            ) {
+                Text("結束 APP")
+            }
+
+            DisposableEffect(Unit) { // Unit 作為 key 表示這個 effect 只會執行一次
+                onDispose {
+                    // 釋放 MediaPlayer 資源，避免記憶體洩漏
+                    mper?.release()
+                    mper = null
+                }
+            }
         }
     }
 }
